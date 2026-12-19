@@ -198,7 +198,12 @@
     <div class="library-heading">
       <h3>YOUR LIBRARY</h3>
       <button class="import" onclick="chooseFiles()">+ Import</button>
-      <input id="fileInput" type="file" accept="audio/*" multiple>
+      <input
+  id="fileInput"
+  type="file"
+  accept=".mp3,audio/mpeg,audio/*"
+  multiple
+>
     </div>
 
     <div id="songs"></div>
