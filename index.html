@@ -262,18 +262,36 @@
   }
 
   async function chooseFiles() {
-    fileInput.click();
-  }
+  fileInput.value = "";
+  fileInput.click();
+}
 
   fileInput.addEventListener("change", async () => {
-    for (const file of fileInput.files) {
+  const files = Array.from(fileInput.files || []);
+
+  if (!files.length) return;
+
+  for (const file of files) {
+    if (
+      file.type === "audio/mpeg" ||
+      file.name.toLowerCase().endsWith(".mp3")
+    ) {
       try {
         await saveFile(file);
       } catch (error) {
-        alert("Could not save " + file.name +
-              ". Check your available device storage.");
+        alert("Couldn't import " + file.name);
       }
     }
+  }
+
+  await loadSongs();
+
+  if (current === -1 && songs.length) {
+    playSong(0);
+  }
+
+  fileInput.value = "";
+});
 
     fileInput.value = "";
     await loadSongs();
